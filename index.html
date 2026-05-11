@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Study Hub — clouds</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#3d4f6b">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="clouds">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><span class="brand-mark"></span>clouds</div>
+  <div class="topbar-actions">
+    <button class="btn btn-sm" onclick="openSubjectsManager()">과목</button>
+    <button class="btn btn-sm" onclick="exportJSON()">내보내기</button>
+    <label class="btn btn-sm" style="cursor:pointer;">
+      불러오기
+      <input id="file-input" type="file" accept=".json" style="display:none;">
+    </label>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 class="title-block"><span class="ital">clouds</span></h1>
+  <p class="subtitle">일정과 학습 진행 상황을 한 곳에서 관리합니다.</p>
+
+  <!-- Schedule -->
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title"><span class="num">i</span>일정</h2>
+    </div>
+    <div id="sched-mount"></div>
+  </section>
+
+  <!-- Tasks -->
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title"><span class="num">ii</span>작업 목록</h2>
+    </div>
+
+    <div class="filter-bar">
+      <span style="font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.06em; text-transform: uppercase;">상태</span>
+      <div id="filter-status" style="display:flex; gap: 0.4rem; flex-wrap: wrap;"></div>
+    </div>
+    <div class="filter-bar">
+      <span style="font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.06em; text-transform: uppercase;">과목</span>
+      <div id="filter-subject" style="display:flex; gap: 0.4rem; flex-wrap: wrap;"></div>
+    </div>
+
+    <div id="task-mount"></div>
+  </section>
+</main>
+
+<div id="modal-mount"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
